@@ -3,54 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>PokeVault Markets</title>
+  <title>PokeVault Markets — $10 lifetime access</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://images.pokemontcg.io" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <div class="wrap">
-    <header>
+<body class="landing">
+  <div class="land-wrap">
+    <header class="land-nav">
       <div class="brand">
         <div class="logo">PV</div>
         <div>
           <h1>PokeVault Markets</h1>
-          <div class="sub">Highest-value Pokemon TCG cards · official scans · USD marks</div>
+          <div class="sub">Live USD marks on the highest-value Pokémon TCG cards</div>
         </div>
       </div>
-      <div class="status">
-        <div class="pill"><span class="dot" id="liveDot"></span><span id="liveLabel">Connecting</span></div>
-        <div class="pill">Next sync <span id="countdown">60s</span></div>
-      </div>
+      <div class="pill">One-time · $10 · lifetime</div>
     </header>
-    <section class="stats">
-      <div class="stat"><label>On the board</label><b id="statCount">—</b></div>
-      <div class="stat"><label>Board value</label><b id="statSum">—</b></div>
-      <div class="stat"><label>#1 mark</label><b class="up" id="statTop">—</b></div>
-      <div class="stat"><label>Last sync</label><b id="statSync">—</b></div>
-    </section>
-    <div class="toolbar">
-      <input type="search" id="q" placeholder="Search name, set, or ID…" autocomplete="off" />
-      <select id="filter">
-        <option value="all">All rows</option>
-        <option value="live">Marketplace cards</option>
-        <option value="grail">Auction comps</option>
-      </select>
-      <button class="primary" id="refreshBtn" type="button">Refresh now</button>
-    </div>
-    <div class="board">
-      <div class="head">
-        <span>#</span><span>Scan</span><span>Card</span><span style="text-align:right">USD mark</span>
-        <span class="hide-sm" style="text-align:right">Change</span>
-        <span class="hide-sm" style="text-align:right">Source</span>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Trading board for collectors, shops, and investors</p>
+        <h2>The top of the Pokémon market. One screen. Official scans. Live marks.</h2>
+        <p class="lede">PokeVault ranks the most valuable English Pokémon TCG cards with official artwork and TCGPlayer market prices that refresh every 60 seconds. Pay once. Keep access on this device.</p>
+        <div class="cta-row">
+          <a class="pay-btn" id="payBtn" href="#">Unlock the board — $10</a>
+          <span class="cta-note">Stripe checkout · no subscription</span>
+        </div>
+        <ul class="bullets">
+          <li>Official Pokémon TCG scans, not fan art</li>
+          <li>Live marketplace marks + public auction comps for grails</li>
+          <li>Search, filter, and a 60-second refresh cycle</li>
+        </ul>
       </div>
-      <div id="rows"><div class="empty">Loading market board…</div></div>
-    </div>
-    <p class="note">Card art is the official English scan from the Pokemon TCG image CDN. Live marks come from the public Pokemon TCG API. Reference values only.</p>
+      <aside class="hero-card">
+        <div class="mini-row"><span>#01</span><b>Pikachu Illustrator</b><em>$16.5M</em></div>
+        <div class="mini-row"><span>#02</span><b>1st Edition Charizard</b><em>$550k</em></div>
+        <div class="mini-row"><span>#03</span><b>Shining Tyranitar</b><em>$4,250</em></div>
+        <div class="mini-row"><span>#04</span><b>Charizard Gold Star</b><em>$4,000</em></div>
+        <div class="mini-row"><span>#05</span><b>Shining Charizard</b><em>$3,999</em></div>
+        <p class="mini-foot">Preview marks · full live board after unlock</p>
+      </aside>
+    </section>
+    <section class="land-stats">
+      <div class="stat"><label>Access</label><b>$10 once</b></div>
+      <div class="stat"><label>Refresh</label><b>60s</b></div>
+      <div class="stat"><label>Board</label><b>Top 100</b></div>
+      <div class="stat"><label>After pay</label><b>Free forever</b></div>
+    </section>
+    <p class="note">Payments go to SpudMetrix via Stripe. After checkout, set the Payment Link After payment redirect to https://brandonegan7.github.io/app.html?unlocked=1 so access unlocks automatically. Marks are reference values only.</p>
   </div>
-  <script src="catalog.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js"></script>
+  <script src="gate.js"></script>
+  <script>
+    (function () {
+      var KEY = window.POKEVAULT_UNLOCK_KEY || "pokevault_lifetime";
+      try {
+        if (localStorage.getItem(KEY) === "1") {
+          location.replace("app.html");
+          return;
+        }
+      } catch (e) {}
+      var btn = document.getElementById("payBtn");
+      var link = window.POKEVAULT_STRIPE_LINK || "https://dashboard.stripe.com/payment-links";
+      btn.href = link;
+    })();
+  </script>
 </body>
 </html>
